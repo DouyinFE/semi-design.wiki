@@ -230,3 +230,16 @@ Semi有些组件，需要做i18n适配，组件结构如下，如果直接用sha
   - 涉及弹出层的组件，例如Modal、Tooltip、Select等，需要在mount(component,  { attachTo: DOM  })，详情参考AutoComplete
 
 
+### 单元测试指标解读
+jest 内置的 istanbul 输出的覆盖率结果, 表格中的第2列至第5列，分别对应四个衡量维度：
+- 语句覆盖率（statement coverage）：是否每个语句都执行了
+- 分支覆盖率（branch coverage）：是否每个if代码块都执行了
+- 函数覆盖率（function coverage）：是否每个函数都调用了
+- 行覆盖率（line coverage）：是否每一行都执行了
+
+#### 如何提升单测覆盖率
+当我们执行jest 命令时，加上 --coverage后，会输出覆盖率报告<br/>
+// 跑某个组件的单元测试. 
+type=unit jest packages/semi-ui/xxx --silent --coverage. 
+跑完上述命令后，jest会输出对应的html（根目录/test/converage/xxx/index.html）<br/>
+点击对应组件的html，没有被执行过的行会标红高亮展示（键盘按N可以直接跳至对应行）。因此注意在你的单侧case中覆盖到这些场景后，相应的单测行覆盖度就会得到提升. 
