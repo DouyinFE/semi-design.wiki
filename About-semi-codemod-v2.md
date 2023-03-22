@@ -172,6 +172,49 @@ let props = {
 <RenameFormUpload {...props} />
 ```
 
+- ✅  Banner
+  - 修改关于 Icon 用法
+
+```diff
+- <Banner icon='home' closeIcon='home'/>
++ import { IconHome } from '@douyinfe/semi-icons';
++ <Banner icon={<IconHome />} closeIcon={<IconHome />}/>
+```
+Or
+
+```diff
++ import { IconHome } from '@douyinfe/semi-icons';
+let bannerProps = [
+-  { icon: 'home' }
++  { icon: <IconHome /> }
+];
+<Banner {...bannerProps} />
+```
+
+- ✅  Typography.Text
+  - 修改关于 Icon 用法
+
+```diff
+const Text = Typography.Text;
+- <Typography.Text icon='home' />
+- <Text icon='home' />
++ import { IconHome } from '@douyinfe/semi-icons';
++ <Typography.Text icon={<IconHome />} />
++ <Text icon={<IconHome/>}>
+```
+Or
+
+```diff
++ import { IconHome } from '@douyinfe/semi-icons';
+const Text = Typography.Text;
+let textProps = [
+-  { icon: 'home' }
++  { icon: <IconHome /> }
+];
+<Typography.Text {...textProps} />
+<Text {...textProps} />
+```
+
 - 📣 不再从index.js中导出 Label，对 从@ies/semi-ui-react import了该模块的文件，抛出 waring （需手动修改）
 
 - 📣 Table不再在 componentDidUpdate 时响应的 API：（defaultExpandAllRows、defaultExpandRowKeys、defaultExpandAllGroupRows） 对使用了该API的文件具体代码块，抛出 waring （需人工确认）
