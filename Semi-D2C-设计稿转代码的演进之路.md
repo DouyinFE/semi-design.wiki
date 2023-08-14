@@ -1,4 +1,4 @@
-### TL;DR
+## TL;DR
 
 - 本文主要介绍 [Semi D2C](https://semi.design/code/zh-CN/start/quick-start)的能力边界，与其他方案的差异，探索历程，底层实现原理 / 难点。阅读时间 30-45min
 
